@@ -4,33 +4,7 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Play, CheckCircle, ChevronLeft } from 'lucide-react';
 import { toast } from 'sonner';
-
-type Topic = {
-  id: string;
-  title: string;
-  briefing: string;
-  questions: { question: string; options: string[]; answer: number }[];
-};
-
-const TOPICS: Record<string, Topic> = {
-  arrays: {
-    id: 'arrays',
-    title: 'Array Fundamentals',
-    briefing: 'Arrays are contiguous memory blocks. They offer O(1) access but O(n) insertion/deletion in the worst case.',
-    questions: [
-      { question: "What is the time complexity of accessing an element by index?", options: ["O(1)", "O(n)", "O(log n)"], answer: 0 },
-      { question: "Which method adds an element to the end of an array in JS?", options: ["pop()", "push()", "shift()"], answer: 1 }
-    ]
-  },
-  strings: {
-    id: 'strings',
-    title: 'String Manipulation',
-    briefing: 'Strings are often immutable. Common operations include concatenation, slicing, and searching.',
-    questions: [
-      { question: "Are strings typically mutable in Java/Python?", options: ["Yes", "No"], answer: 1 }
-    ]
-  }
-};
+import { TOPICS, type Topic } from '@/data/quizData';
 
 const ActiveLearning = () => {
   const [step, setStep] = useState<'list' | 'briefing' | 'quiz'>('list');
@@ -68,7 +42,7 @@ const ActiveLearning = () => {
         {/* STEP 1: TOPIC LIST */}
         {step === 'list' && (
           <motion.div key="list" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="w-full max-w-2xl">
-            <h1 className="text-3xl font-bold mb-6 text-center">Active Learning Path</h1>
+            <h1 className="text-3xl font-bold mb-6 text-center text-muted-foreground">Active Learning Path</h1>
             <div className="grid gap-4">
               {Object.keys(TOPICS).map((key) => (
                 <Card key={key} className="hover:border-primary cursor-pointer transition-all" onClick={() => startBriefing(key)}>
@@ -117,6 +91,13 @@ const ActiveLearning = () => {
                 <CardTitle>{selectedTopic.questions[currentQuestion].question}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3">
+              <div className="w-full bg-secondary h-2 rounded-full mb-6 overflow-hidden">
+            <motion.div 
+            className="bg-primary h-full"
+            initial={{ width: 0 }}
+            animate={{ width: `${((currentQuestion + 1) / selectedTopic.questions.length) * 100}%` }}
+            />
+            </div>
                 {selectedTopic.questions[currentQuestion].options.map((option, i) => (
                   <Button key={i} variant="outline" className="justify-start h-auto py-4 px-6 text-left hover:bg-primary/10" onClick={() => handleAnswer(i)}>
                     {option}
