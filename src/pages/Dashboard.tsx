@@ -90,11 +90,19 @@ export default function Dashboard() {
           <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
           <p className="text-sm text-muted-foreground">Track your learning progress</p>
         </div>
+        <div className="flex gap-3">
+        <Button 
+          variant="outline" 
+          onClick={() => navigate('/active-learning')} 
+          className="gap-2 border-primary/50 hover:bg-primary/10"
+        >
+          <Zap className="w-4 h-4 text-primary" /> Active Learning
+        </Button>
         <Button onClick={() => navigate('/problems')} className="gap-2">
           <BookOpen className="w-4 h-4" /> Practice Now
         </Button>
       </div>
-
+      </div>
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s, i) => (
